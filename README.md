@@ -1,132 +1,120 @@
-<!-- Kit Hill: Bronze Age Barrow Builder (Level-Based Mini Game) -->
-<!-- Webador: Add element → Advanced → HTML code → paste EVERYTHING below → Save → Publish -->
-
-<div id="kh-barrow-game" style="max-width:980px;margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.35;">
-  <div style="border:1px solid #ddd;border-radius:16px;padding:16px;">
-    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;">
-      <div>
-        <h2 style="margin:0;">Kit Hill: Bronze Age Barrow Builder</h2>
-        <div style="opacity:.8;font-size:13px;">A fictional, educational mini-game inspired by prehistoric barrows (burial mounds).</div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button id="khHelpBtn" type="button" style="padding:10px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:800;cursor:pointer;">How to play</button>
-        <button id="khResetBtn" type="button" style="padding:10px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:800;cursor:pointer;">Reset</button>
-      </div>
-    </div>
-
-    <div style="margin-top:14px;display:grid;grid-template-columns:1.35fr .65fr;gap:12px;">
-      <!-- Left: Game board -->
-      <div style="border:1px solid #eee;border-radius:14px;padding:12px;">
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;min-width:140px;">
-              <div style="font-size:12px;opacity:.75;">Level</div>
-              <div id="khLevel" style="font-size:20px;font-weight:900;">1</div>
-            </div>
-            <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;min-width:170px;">
-              <div style="font-size:12px;opacity:.75;">Season (Moves left)</div>
-              <div id="khMoves" style="font-size:20px;font-weight:900;">20</div>
-            </div>
-            <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;min-width:170px;">
-              <div style="font-size:12px;opacity:.75;">Progress</div>
-              <div id="khProgress" style="font-size:20px;font-weight:900;">0%</div>
-            </div>
-          </div>
-
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button id="khNextBtn" type="button" style="padding:12px 14px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;display:none;">Next level →</button>
-          </div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kit Hill: Bronze Age Barrow Builder</title>
+</head>
+<body style="margin:0;background:#ffffff;">
+  <div id="kh-barrow-game" style="max-width:980px;margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.35;padding:16px;">
+    <div style="border:1px solid #ddd;border-radius:16px;padding:16px;">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;">
+        <div>
+          <h2 style="margin:0;">Kit Hill: Bronze Age Barrow Builder</h2>
+          <div style="opacity:.8;font-size:13px;">A fictional, educational mini-game inspired by prehistoric barrows (burial mounds).</div>
         </div>
-
-        <div style="margin-top:10px;border:1px solid #f0f0f0;border-radius:14px;padding:12px;background:#fafafa;">
-          <div id="khObjectiveTitle" style="font-weight:900;margin-bottom:6px;">Objective</div>
-          <div id="khObjective" style="opacity:.9;">Build a small turf barrow: gather material, set kerb stones, then mound turf.</div>
-        </div>
-
-        <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <!-- Actions -->
-          <div style="border:1px solid #eee;border-radius:14px;padding:12px;">
-            <h3 style="margin:0 0 8px 0;font-size:15px;">Actions</h3>
-            <div style="display:grid;gap:10px;">
-              <button class="khAction" data-action="gather" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">
-                🌿 Gather turf
-              </button>
-              <button class="khAction" data-action="stone" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">
-                🪨 Collect stones
-              </button>
-              <button class="khAction" data-action="plan" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">
-                📏 Mark out circle
-              </button>
-              <button class="khAction" data-action="kerb" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">
-                🧱 Set kerbstones
-              </button>
-              <button class="khAction" data-action="mound" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">
-                🟫 Raise mound
-              </button>
-              <button class="khAction" data-action="finish" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">
-                ✅ Finish & record
-              </button>
-            </div>
-          </div>
-
-          <!-- Resources + Barrow display -->
-          <div style="border:1px solid #eee;border-radius:14px;padding:12px;">
-            <h3 style="margin:0 0 8px 0;font-size:15px;">Resources & Barrow</h3>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;">
-                <div style="font-size:12px;opacity:.75;">Turf</div>
-                <div id="khTurf" style="font-size:18px;font-weight:900;">0</div>
-              </div>
-              <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;">
-                <div style="font-size:12px;opacity:.75;">Stones</div>
-                <div id="khStone" style="font-size:18px;font-weight:900;">0</div>
-              </div>
-              <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;">
-                <div style="font-size:12px;opacity:.75;">Circle marked</div>
-                <div id="khCircle" style="font-size:18px;font-weight:900;">No</div>
-              </div>
-              <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;">
-                <div style="font-size:12px;opacity:.75;">Kerbstones set</div>
-                <div id="khKerb" style="font-size:18px;font-weight:900;">0</div>
-              </div>
-            </div>
-
-            <div style="margin-top:10px;border:1px solid #f0f0f0;border-radius:14px;padding:12px;background:#fff;">
-              <div style="font-size:12px;opacity:.75;margin-bottom:6px;">Barrow cross-section (visual)</div>
-              <div id="khBarrowViz" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:pre;overflow:auto;"></div>
-            </div>
-
-            <div id="khStatus" style="margin-top:10px;padding:10px;border-radius:12px;background:#f7f7f7;border:1px solid #eee;font-size:13px;">
-              Tip: Gather turf and stones first, then mark a circle.
-            </div>
-          </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="khHelpBtn" type="button" style="padding:10px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:800;cursor:pointer;">How to play</button>
+          <button id="khResetBtn" type="button" style="padding:10px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:800;cursor:pointer;">Reset</button>
         </div>
       </div>
 
-      <!-- Right: Facts + log -->
-      <div style="border:1px solid #eee;border-radius:14px;padding:12px;">
-        <h3 style="margin:0 0 8px 0;font-size:15px;">Unlocked facts</h3>
-        <div id="khFact" style="border:1px solid #f0f0f0;border-radius:14px;padding:12px;background:#fff;min-height:100px;">
-          <div style="opacity:.8;">Complete actions to unlock short Bronze Age facts.</div>
+      <div style="margin-top:14px;display:grid;grid-template-columns:1.35fr .65fr;gap:12px;">
+        <div style="border:1px solid #eee;border-radius:14px;padding:12px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;min-width:140px;">
+                <div style="font-size:12px;opacity:.75;">Level</div>
+                <div id="khLevel" style="font-size:20px;font-weight:900;">1</div>
+              </div>
+              <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;min-width:170px;">
+                <div style="font-size:12px;opacity:.75;">Season (Moves left)</div>
+                <div id="khMoves" style="font-size:20px;font-weight:900;">20</div>
+              </div>
+              <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;min-width:170px;">
+                <div style="font-size:12px;opacity:.75;">Progress</div>
+                <div id="khProgress" style="font-size:20px;font-weight:900;">0%</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="khNextBtn" type="button" style="padding:12px 14px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;display:none;">Next level →</button>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;border:1px solid #f0f0f0;border-radius:14px;padding:12px;background:#fafafa;">
+            <div id="khObjectiveTitle" style="font-weight:900;margin-bottom:6px;">Objective</div>
+            <div id="khObjective" style="opacity:.9;">Build a small turf barrow: gather material, set kerb stones, then mound turf.</div>
+          </div>
+
+          <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="border:1px solid #eee;border-radius:14px;padding:12px;">
+              <h3 style="margin:0 0 8px 0;font-size:15px;">Actions</h3>
+              <div style="display:grid;gap:10px;">
+                <button class="khAction" data-action="gather" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">🌿 Gather turf</button>
+                <button class="khAction" data-action="stone" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">🪨 Collect stones</button>
+                <button class="khAction" data-action="plan" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">📏 Mark out circle</button>
+                <button class="khAction" data-action="kerb" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">🧱 Set kerbstones</button>
+                <button class="khAction" data-action="mound" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">🟫 Raise mound</button>
+                <button class="khAction" data-action="finish" type="button" style="padding:12px 12px;border-radius:12px;border:1px solid #bbb;background:#fff;font-weight:900;cursor:pointer;">✅ Finish & record</button>
+              </div>
+            </div>
+
+            <div style="border:1px solid #eee;border-radius:14px;padding:12px;">
+              <h3 style="margin:0 0 8px 0;font-size:15px;">Resources & Barrow</h3>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;">
+                  <div style="font-size:12px;opacity:.75;">Turf</div>
+                  <div id="khTurf" style="font-size:18px;font-weight:900;">0</div>
+                </div>
+                <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;">
+                  <div style="font-size:12px;opacity:.75;">Stones</div>
+                  <div id="khStone" style="font-size:18px;font-weight:900;">0</div>
+                </div>
+                <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;">
+                  <div style="font-size:12px;opacity:.75;">Circle marked</div>
+                  <div id="khCircle" style="font-size:18px;font-weight:900;">No</div>
+                </div>
+                <div style="border:1px solid #f0f0f0;border-radius:12px;padding:10px;">
+                  <div style="font-size:12px;opacity:.75;">Kerbstones set</div>
+                  <div id="khKerb" style="font-size:18px;font-weight:900;">0</div>
+                </div>
+              </div>
+
+              <div style="margin-top:10px;border:1px solid #f0f0f0;border-radius:14px;padding:12px;background:#fff;">
+                <div style="font-size:12px;opacity:.75;margin-bottom:6px;">Barrow cross-section (visual)</div>
+                <div id="khBarrowViz" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:pre;overflow:auto;"></div>
+              </div>
+
+              <div id="khStatus" style="margin-top:10px;padding:10px;border-radius:12px;background:#f7f7f7;border:1px solid #eee;font-size:13px;">
+                Tip: Gather turf and stones first, then mark a circle.
+              </div>
+            </div>
+          </div>
         </div>
 
-        <h3 style="margin:14px 0 8px 0;font-size:15px;">Activity log</h3>
-        <div id="khLog" style="border:1px solid #f0f0f0;border-radius:14px;padding:12px;background:#fff;max-height:260px;overflow:auto;font-size:13px;"></div>
+        <div style="border:1px solid #eee;border-radius:14px;padding:12px;">
+          <h3 style="margin:0 0 8px 0;font-size:15px;">Unlocked facts</h3>
+          <div id="khFact" style="border:1px solid #f0f0f0;border-radius:14px;padding:12px;background:#fff;min-height:100px;">
+            <div style="opacity:.8;">Complete actions to unlock short Bronze Age facts.</div>
+          </div>
 
-        <div style="margin-top:12px;font-size:12px;opacity:.75;">
-          Safeguarding note: This game does not encourage ground disturbance. It’s fictional and educational.
+          <h3 style="margin:14px 0 8px 0;font-size:15px;">Activity log</h3>
+          <div id="khLog" style="border:1px solid #f0f0f0;border-radius:14px;padding:12px;background:#fff;max-height:260px;overflow:auto;font-size:13px;"></div>
+
+          <div style="margin-top:12px;font-size:12px;opacity:.75;">
+            Safeguarding note: This game does not encourage ground disturbance. It’s fictional and educational.
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
 <script>
 (function(){
   const STORAGE_KEY = "kh_barrow_builder_v1";
 
-  // --- Educational facts (short, general, non-speculative) ---
   const factsByLevel = [
     [
       "Many Bronze Age barrows are earthen mounds built over burials, sometimes with kerb stones forming an edge.",
@@ -146,36 +134,13 @@
     ]
   ];
 
-  // --- Levels: objectives & requirements ---
-  // Kerb stones are set using collected stones. Mound uses turf. Moves limit forces prioritisation.
   const levels = [
-    {
-      title: "Level 1: Small turf barrow",
-      objective: "Gather 12 turf and 6 stones. Mark a circle. Set 6 kerbstones. Raise mound to 8. Finish & record.",
-      moves: 20,
-      req: { turf: 12, stone: 6, circle: true, kerb: 6, mound: 8, finish: true }
-    },
-    {
-      title: "Level 2: Kerbed barrow",
-      objective: "Gather 18 turf and 10 stones. Mark a circle. Set 10 kerbstones. Raise mound to 12. Finish & record.",
-      moves: 22,
-      req: { turf: 18, stone: 10, circle: true, kerb: 10, mound: 12, finish: true }
-    },
-    {
-      title: "Level 3: Barrow with cist planning",
-      objective: "Gather 22 turf and 12 stones. Mark a circle. Set 12 kerbstones. Raise mound to 14. Finish & record.",
-      moves: 24,
-      req: { turf: 22, stone: 12, circle: true, kerb: 12, mound: 14, finish: true }
-    },
-    {
-      title: "Level 4: Barrow group (leader’s task)",
-      objective: "Gather 28 turf and 16 stones. Mark a circle. Set 16 kerbstones. Raise mound to 18. Finish & record.",
-      moves: 26,
-      req: { turf: 28, stone: 16, circle: true, kerb: 16, mound: 18, finish: true }
-    }
+    { title:"Level 1: Small turf barrow", objective:"Gather 12 turf and 6 stones. Mark a circle. Set 6 kerbstones. Raise mound to 8. Finish & record.", moves:20, req:{ turf:12, stone:6, circle:true, kerb:6, mound:8, finish:true } },
+    { title:"Level 2: Kerbed barrow", objective:"Gather 18 turf and 10 stones. Mark a circle. Set 10 kerbstones. Raise mound to 12. Finish & record.", moves:22, req:{ turf:18, stone:10, circle:true, kerb:10, mound:12, finish:true } },
+    { title:"Level 3: Barrow with cist planning", objective:"Gather 22 turf and 12 stones. Mark a circle. Set 12 kerbstones. Raise mound to 14. Finish & record.", moves:24, req:{ turf:22, stone:12, circle:true, kerb:12, mound:14, finish:true } },
+    { title:"Level 4: Barrow group (leader’s task)", objective:"Gather 28 turf and 16 stones. Mark a circle. Set 16 kerbstones. Raise mound to 18. Finish & record.", moves:26, req:{ turf:28, stone:16, circle:true, kerb:16, mound:18, finish:true } }
   ];
 
-  // --- State ---
   const defaultState = {
     levelIndex: 0,
     movesLeft: levels[0].moves,
@@ -191,7 +156,6 @@
 
   let state = load() || structuredClone(defaultState);
 
-  // --- DOM ---
   const elLevel = document.getElementById("khLevel");
   const elMoves = document.getElementById("khMoves");
   const elProgress = document.getElementById("khProgress");
@@ -212,65 +176,38 @@
   document.getElementById("khHelpBtn").addEventListener("click", showHelp);
   elNext.addEventListener("click", nextLevel);
 
-  // --- Core mechanics ---
   function takeAction(action){
-    if (isLevelComplete()){
-      toast("Level complete — click “Next level →”.");
-      return;
-    }
-    if (state.movesLeft <= 0){
-      toast("Out of moves for this season. Reset or try again with a better plan.");
-      return;
-    }
+    if (isLevelComplete()){ toast("Level complete — click “Next level →”."); return; }
+    if (state.movesLeft <= 0){ toast("Out of moves. Reset or try again with a better plan."); return; }
 
-    // Each action costs 1 move
     state.movesLeft -= 1;
-
-    // Small randomness (keeps it game-like but not frustrating)
     const r = Math.random();
 
     if (action === "gather"){
-      const gained = 2 + (r < 0.25 ? 2 : 0); // 25% bonus
+      const gained = 2 + (r < 0.25 ? 2 : 0);
       state.turf += gained;
       log(`Gathered turf (+${gained}).`);
       maybeUnlockFact();
     }
 
     if (action === "stone"){
-      const gained = 1 + (r < 0.20 ? 2 : 0); // 20% bonus
+      const gained = 1 + (r < 0.20 ? 2 : 0);
       state.stone += gained;
       log(`Collected stones (+${gained}).`);
       maybeUnlockFact();
     }
 
     if (action === "plan"){
-      if (state.circleMarked){
-        toast("Circle already marked.");
-        save(); render(); return;
-      }
-      // Needs some turf to represent clearing/marking; light constraint
-      if (state.turf < 4){
-        toast("You need at least 4 turf gathered before marking out the circle (materials + preparation).");
-        state.movesLeft += 1; // refund move
-        return;
-      }
+      if (state.circleMarked){ toast("Circle already marked."); save(); render(); return; }
+      if (state.turf < 4){ toast("Gather at least 4 turf before marking out the circle."); state.movesLeft += 1; return; }
       state.circleMarked = true;
       log("Marked out a circular barrow footprint.");
       unlockFactDirect();
     }
 
     if (action === "kerb"){
-      if (!state.circleMarked){
-        toast("Mark the circle first (layout).");
-        state.movesLeft += 1; // refund
-        return;
-      }
-      if (state.stone <= 0){
-        toast("No stones available. Collect stones first.");
-        state.movesLeft += 1; // refund
-        return;
-      }
-      // Set 1–2 kerbs depending on chance; consume stones
+      if (!state.circleMarked){ toast("Mark the circle first (layout)."); state.movesLeft += 1; return; }
+      if (state.stone <= 0){ toast("No stones available. Collect stones first."); state.movesLeft += 1; return; }
       const set = (r < 0.25 && state.stone >= 2) ? 2 : 1;
       state.stone -= set;
       state.kerbSet += set;
@@ -279,22 +216,9 @@
     }
 
     if (action === "mound"){
-      if (!state.circleMarked){
-        toast("Mark the circle first.");
-        state.movesLeft += 1; // refund
-        return;
-      }
-      if (state.kerbSet < Math.max(2, Math.floor(required().kerb * 0.4))){
-        toast("Set more kerbstones first to stabilise the edge.");
-        state.movesLeft += 1; // refund
-        return;
-      }
-      if (state.turf < 2){
-        toast("Not enough turf. Gather more turf first.");
-        state.movesLeft += 1; // refund
-        return;
-      }
-      // Raising mound consumes turf
+      if (!state.circleMarked){ toast("Mark the circle first."); state.movesLeft += 1; return; }
+      if (state.kerbSet < Math.max(2, Math.floor(required().kerb * 0.4))){ toast("Set more kerbstones first to stabilise the edge."); state.movesLeft += 1; return; }
+      if (state.turf < 2){ toast("Not enough turf. Gather more turf first."); state.movesLeft += 1; return; }
       const raise = (r < 0.20 && state.turf >= 4) ? 2 : 1;
       const cost = raise * 2;
       state.turf -= cost;
@@ -304,12 +228,7 @@
     }
 
     if (action === "finish"){
-      // To finish: meet all requirements (except finish flag itself)
-      if (!meetsBuildRequirements()){
-        toast("Not ready to finish. Meet the objective targets first.");
-        state.movesLeft += 1; // refund
-        return;
-      }
+      if (!meetsBuildRequirements()){ toast("Not ready to finish. Meet the objective targets first."); state.movesLeft += 1; return; }
       state.finished = true;
       log("Finished & recorded the barrow build (fictional).");
       unlockFactDirect(true);
@@ -318,7 +237,6 @@
     save();
     render();
 
-    // After render, check completion
     if (isLevelComplete()){
       toast("Level complete! Click “Next level →”.");
       elNext.style.display = (state.levelIndex < levels.length - 1) ? "inline-block" : "none";
@@ -342,36 +260,21 @@
 
   function isLevelComplete(){
     const req = required();
-    return (
-      meetsBuildRequirements() &&
-      (state.finished === req.finish)
-    );
+    return meetsBuildRequirements() && (state.finished === req.finish);
   }
 
   function nextLevel(){
     if (!isLevelComplete()) return;
-    if (state.levelIndex >= levels.length - 1){
-      toast("You’ve completed all levels. Reset to replay!");
-      return;
-    }
+    if (state.levelIndex >= levels.length - 1){ toast("All levels complete. Reset to replay!"); return; }
     state.levelIndex += 1;
-    // Reset build state, keep unlocked facts and log
     state.movesLeft = levels[state.levelIndex].moves;
-    state.turf = 0;
-    state.stone = 0;
-    state.circleMarked = false;
-    state.kerbSet = 0;
-    state.moundHeight = 0;
-    state.finished = false;
+    state.turf = 0; state.stone = 0; state.circleMarked = false; state.kerbSet = 0; state.moundHeight = 0; state.finished = false;
     log(`— Started ${levels[state.levelIndex].title} —`);
     elNext.style.display = "none";
-    save();
-    render();
+    save(); render();
   }
 
-  // --- Facts ---
   function maybeUnlockFact(){
-    // Chance scales slightly with progress to keep players rewarded
     const base = 0.12;
     const p = currentProgressRatio();
     const chance = base + (p * 0.08);
@@ -395,7 +298,6 @@
     `;
   }
 
-  // --- Progress & rendering ---
   function currentProgressRatio(){
     const req = required();
     const parts = [
@@ -406,8 +308,7 @@
       clamp(state.moundHeight / req.mound),
       state.finished ? 1 : 0
     ];
-    const sum = parts.reduce((a,b)=>a+b,0);
-    return sum / parts.length;
+    return parts.reduce((a,b)=>a+b,0) / parts.length;
   }
 
   function render(){
@@ -422,31 +323,20 @@
     elCircle.textContent = state.circleMarked ? "Yes" : "No";
     elKerb.textContent = String(state.kerbSet);
 
-    const pct = Math.round(currentProgressRatio() * 100);
-    elProgress.textContent = `${pct}%`;
+    elProgress.textContent = `${Math.round(currentProgressRatio()*100)}%`;
 
     drawBarrowViz();
     renderLog();
 
-    if (state.unlockedFacts.length > 0){
-      // show latest fact if none currently shown
-      const last = state.unlockedFacts[state.unlockedFacts.length - 1];
-      if (!elFact.textContent || elFact.textContent.includes("Complete actions")){
-        setFact(last, false);
-      }
-    }
-
-    // Next button visibility
     elNext.style.display = (isLevelComplete() && state.levelIndex < levels.length - 1) ? "inline-block" : "none";
   }
 
   function drawBarrowViz(){
-    // simple ASCII cross-section: kerb count + mound height
     const req = required();
+    const width = 26;
     const kerbTarget = req.kerb;
     const kerbShown = Math.min(kerbTarget, state.kerbSet);
-    const height = Math.min(req.mound + 6, state.moundHeight); // cap visual
-    const width = 26;
+    const height = Math.min(req.mound + 6, state.moundHeight);
 
     const kerbLeft = "◼".repeat(Math.min(10, Math.ceil(kerbShown / Math.max(1, Math.ceil(kerbTarget/10)))));
     const kerbRight = kerbLeft;
@@ -454,18 +344,13 @@
     let lines = [];
     lines.push(`Kerb: ${state.kerbSet}/${kerbTarget}    Mound height: ${state.moundHeight}/${req.mound}`);
     lines.push("");
+    lines.push(` ${kerbLeft.padEnd(10," ")}${"─".repeat(width)}${kerbRight.padStart(10," ")}`);
 
-    // ground line
-    const ground = "─".repeat(width);
-    lines.push(` ${kerbLeft.padEnd(10," ")}${ground}${kerbRight.padStart(10," ")}`);
-
-    // mound as pyramid-ish
     const maxRows = Math.min(10, height);
     for (let i=1;i<=maxRows;i++){
       const moundWidth = Math.max(2, Math.round((i/maxRows) * (width-2)));
       const pad = Math.floor((width - moundWidth) / 2);
-      const mound = "█".repeat(moundWidth);
-      lines.push(` ${" ".repeat(10)}${" ".repeat(pad)}${mound}${" ".repeat(width - pad - moundWidth)}${" ".repeat(10)}`);
+      lines.push(` ${" ".repeat(10)}${" ".repeat(pad)}${"█".repeat(moundWidth)}${" ".repeat(width - pad - moundWidth)}${" ".repeat(10)}`);
     }
 
     if (!state.circleMarked){
@@ -481,7 +366,7 @@
 
   function renderLog(){
     elLog.innerHTML = "";
-    const entries = state.log.slice(-40); // last 40
+    const entries = state.log.slice(-40);
     if (entries.length === 0){
       elLog.innerHTML = `<div style="opacity:.75;">No actions yet.</div>`;
       return;
@@ -495,7 +380,6 @@
     });
   }
 
-  // --- UX helpers ---
   let toastTimer=null;
   function toast(msg){
     elStatus.textContent = msg;
@@ -522,10 +406,7 @@
     state.log.push(`[${stamp}] ${text}`);
   }
 
-  // --- Persistence ---
-  function save(){
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
-  }
+  function save(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
   function load(){
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -541,29 +422,24 @@
     if (!ok) return;
     state = structuredClone(defaultState);
     state.movesLeft = levels[0].moves;
-    save();
-    render();
+    save(); render();
     toast("Reset complete. Start with gathering turf.");
   }
 
-  // --- Utils ---
   function clamp(x){ return Math.max(0, Math.min(1, x)); }
   function escapeHtml(str){
-    return String(str)
-      .replaceAll("&","&amp;")
-      .replaceAll("<","&lt;")
-      .replaceAll(">","&gt;")
-      .replaceAll('"',"&quot;")
-      .replaceAll("'","&#039;");
+    return String(str).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;").replaceAll("'","&#039;");
   }
 
-  // init
-  // Ensure moves align with current level after load
   if (typeof state.levelIndex !== "number" || state.levelIndex < 0 || state.levelIndex >= levels.length){
     state = structuredClone(defaultState);
   }
   if (typeof state.movesLeft !== "number") state.movesLeft = levels[state.levelIndex].moves;
+
   save();
   render();
 })();
 </script>
+</body>
+</html>
